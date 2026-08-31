@@ -30,6 +30,26 @@ python markitdown_gui.py
 4. Converted `.md` files appear in the output folder; progress and any
    errors are shown in the log panel.
 
+## Building a standalone .exe (Windows)
+
+PyInstaller must run on the same OS you want the executable for, so build
+it on your own Windows PC:
+
+1. Install Python 3.10+ from python.org (check "Add to PATH" during setup).
+2. Open Command Prompt in this folder and run:
+   ```bat
+   build_exe.bat
+   ```
+3. Find `MarkItDownGUI.exe` in the generated `dist` folder. Copy it
+   anywhere and double-click to run — no Python install needed on the
+   target machine.
+
+To build manually instead of using the batch script:
+```bash
+pip install -r requirements.txt
+pyinstaller markitdown_gui.spec --clean
+```
+
 ## Notes
 
 - Conversion runs in a background thread so the GUI stays responsive.
